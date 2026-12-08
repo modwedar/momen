@@ -330,23 +330,25 @@
             </button>
 
             <p class="text-xs text-ivory/50 mt-5">
-                تتضمن الدعوة موسيقى هادئة ومؤثرات صوتية راقية
+                تُشغَّل تلاوة الآية ٢١ من سورة الروم بصوت الشيخ ياسر الدوسري عند فتح الدعوة
             </p>
         </div>
     </div>
 
     <!-- =========================================================
-         Floating Royal Audio Control Button
+         Quran Recitation and Playback Control
     ========================================================= -->
-    <button id="audio-toggle-btn" type="button" aria-label="تشغيل أو إيقاف الموسيقى"
+    <audio id="quran-recitation" preload="metadata"
+        src="https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/030021.mp3"></audio>
+    <button id="audio-toggle-btn" type="button" aria-controls="quran-recitation"
         class="fixed bottom-5 left-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emeraldRoyal-dark/90 text-gold-bright border border-gold/50 shadow-xl backdrop-blur-md hover:bg-emeraldRoyal hover:scale-105 transition-all duration-300 cursor-pointer">
-        <div class="flex items-end gap-1 h-4" id="sound-bars">
+        <span class="flex items-end gap-1 h-4" aria-hidden="true">
             <span class="sound-bar"></span>
             <span class="sound-bar"></span>
             <span class="sound-bar"></span>
             <span class="sound-bar"></span>
-        </div>
-        <span id="audio-status-label" class="text-xs font-medium hidden sm:inline">تشغيل الموسيقى</span>
+        </span>
+        <span id="audio-status-label" class="text-xs font-medium">تشغيل التلاوة</span>
     </button>
 
     <!-- =========================================================
@@ -600,98 +602,14 @@
         </section>
 
         <!-- =====================================================
-             6. Interactive RSVP & Guestbook + WhatsApp Share
+             6. Share Invitation via WhatsApp
         ===================================================== -->
-        <section id="rsvp-section" class="py-20 sm:py-24 px-4 bg-gradient-to-b from-transparent via-ivory-dark/60 to-transparent">
+        <section id="share-section" class="py-20 sm:py-24 px-4 bg-gradient-to-b from-transparent via-ivory-dark/60 to-transparent">
             <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-12 reveal">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold-deep text-xs sm:text-sm font-semibold mb-3">
-                        تأكيد الحضور والتهاني
-                    </span>
-                    <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-emeraldRoyal mb-3">
-                        يسعدنا تشريفكم وتهنئتكم
-                    </h2>
-                    <p class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto">
-                        يرجى تأكيد حضوركم وترك كلمة تهنئة دافئة للعروسين تبقى ذكرى جميلة في سجل التهاني
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- RSVP Form -->
-                    <div class="lg:col-span-7 royal-card rounded-3xl p-6 sm:p-9 reveal">
-                        <form id="rsvp-form" class="space-y-5">
-                            <div>
-                                <label for="guest-name" class="block text-sm font-bold text-emeraldRoyal mb-2">الاسم الكريم *</label>
-                                <input type="text" id="guest-name" required placeholder="مثال: الأستاذ / الدكتور ..."
-                                    class="w-full px-4 py-3.5 rounded-xl bg-ivory/70 border border-gold/40 focus:border-emeraldRoyal focus:ring-2 focus:ring-emeraldRoyal/20 outline-none transition-all text-sm sm:text-base">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="attendance-status" class="block text-sm font-bold text-emeraldRoyal mb-2">حالة الحضور *</label>
-                                    <select id="attendance-status"
-                                        class="w-full px-4 py-3.5 rounded-xl bg-ivory/70 border border-gold/40 focus:border-emeraldRoyal focus:ring-2 focus:ring-emeraldRoyal/20 outline-none transition-all text-sm sm:text-base">
-                                        <option value="سأحضر بكل سرور">سأحضر بكل سرور</option>
-                                        <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="guests-count" class="block text-sm font-bold text-emeraldRoyal mb-2">عدد المرافقين</label>
-                                    <select id="guests-count"
-                                        class="w-full px-4 py-3.5 rounded-xl bg-ivory/70 border border-gold/40 focus:border-emeraldRoyal focus:ring-2 focus:ring-emeraldRoyal/20 outline-none transition-all text-sm sm:text-base">
-                                        <option value="1">شخص واحد (١)</option>
-                                        <option value="2">شخصان (٢)</option>
-                                        <option value="3">٣ أشخاص</option>
-                                        <option value="4">٤ أشخاص</option>
-                                        <option value="5+">عائلة (٥ فأكثر)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="guest-message" class="block text-sm font-bold text-emeraldRoyal mb-2">كلمة تهنئة للعروسين</label>
-                                <textarea id="guest-message" rows="3" placeholder="اكتب دعوة طيبة أو تهنئة للدكتور مؤمن والدكتورة نوران..."
-                                    class="w-full px-4 py-3.5 rounded-xl bg-ivory/70 border border-gold/40 focus:border-emeraldRoyal focus:ring-2 focus:ring-emeraldRoyal/20 outline-none transition-all text-sm sm:text-base resize-none"></textarea>
-                            </div>
-
-                            <button type="submit"
-                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emeraldRoyal via-emeraldRoyal-dark to-emeraldRoyal text-gold-bright font-bold text-base shadow-lg hover:scale-[1.01] active:scale-95 transition-all duration-300 cursor-pointer">
-                                إرسال تأكيد الحضور والتهنئة
-                            </button>
-                        </form>
-
-                        <!-- Confirmation Box (Shown after submit) -->
-                        <div id="rsvp-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emeraldRoyal/10 border border-emeraldRoyal/30 text-center">
-                            <p class="font-amiri text-xl font-bold text-emeraldRoyal mb-2">
-                                شكراً جزيلاً لك! تم تسجيل ردك وتهنئتك بنجاح
-                            </p>
-                            <p class="text-sm text-gray-700 mb-4">
-                                يمكنك أيضاً إرسال تأكيد الحضور مباشرة عبر واتساب:
-                            </p>
-                            <a id="whatsapp-rsvp-link" href="#" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-md hover:bg-[#1ebe5d] transition-colors">
-                                <span>إرسال التأكيد عبر واتساب</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Live Guestbook (سجل التهاني) -->
-                    <div class="lg:col-span-5 royal-card rounded-3xl p-6 sm:p-8 reveal">
-                        <div class="flex items-center justify-between border-b border-gold/30 pb-4 mb-5">
-                            <h3 class="font-amiri text-2xl font-bold text-emeraldRoyal">سجل التهاني</h3>
-                            <span id="wishes-count" class="px-3 py-1 rounded-full bg-gold/15 text-gold-deep text-xs font-bold">2 تهنئة</span>
-                        </div>
-                        <div id="wishes-list" class="space-y-4 max-h-[380px] overflow-y-auto pl-1">
-                            <!-- Wishes injected by JS -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Share Invitation via WhatsApp Banner -->
-                <div class="mt-12 royal-pattern-dark rounded-3xl p-8 sm:p-10 text-center text-white shadow-xl reveal">
-                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold gold-text-light mb-3">
+                <div class="royal-pattern-dark rounded-3xl p-8 sm:p-10 text-center text-white shadow-xl reveal">
+                    <h2 class="font-amiri text-2xl sm:text-3xl font-bold gold-text-light mb-3">
                         شارك الفرحة مع الأحباب
-                    </h3>
+                    </h2>
                     <p class="text-ivory/80 text-sm sm:text-base mb-6 max-w-lg mx-auto">
                         يمكنك مشاركة هذه الدعوة الإلكترونية الملكية مع العائلة والأصدقاء مباشرة عبر واتساب
                     </p>
@@ -725,142 +643,49 @@
     </main>
 
     <!-- =========================================================
-         JavaScript: Audio Engine, Canvas Particles, Countdown, RSVP
+         JavaScript: Quran Recitation, Canvas Particles, Countdown, WhatsApp Share
     ========================================================= -->
     <script>
         (function () {
             'use strict';
 
             /* =========================================================
-               1. Original Calm Romantic Web Audio API Engine
+               1. Quran Recitation
             ========================================================= */
-            class RoyalAudioEngine {
-                constructor() {
-                    this.ctx = null;
-                    this.isPlaying = false;
-                    this.timer = null;
-                    this.masterGain = null;
-                    this.chordIndex = 0;
-
-                    // Warm romantic D-Major / B-Minor ambient harp & pad progression
-                    this.chords = [
-                        [293.66, 369.99, 440.00, 587.33], // Dmaj
-                        [246.94, 293.66, 369.99, 493.88], // Bm7
-                        [196.00, 293.66, 392.00, 493.88], // Gmaj7
-                        [220.00, 277.18, 329.63, 440.00], // A6
-                    ];
-                }
-
-                init() {
-                    if (!this.ctx) {
-                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        this.ctx = new AudioCtx();
-                        this.masterGain = this.ctx.createGain();
-                        this.masterGain.gain.setValueAtTime(0.22, this.ctx.currentTime);
-                        this.masterGain.connect(this.ctx.destination);
-                    }
-                    if (this.ctx.state === 'suspended') {
-                        this.ctx.resume();
-                    }
-                }
-
-                // Soft golden chime sound effect (for opening & RSVP)
-                playChime() {
-                    try {
-                        this.init();
-                        const now = this.ctx.currentTime;
-                        const notes = [587.33, 739.99, 880.00, 1174.66];
-                        notes.forEach((freq, i) => {
-                            const osc = this.ctx.createOscillator();
-                            const gain = this.ctx.createGain();
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(freq, now + i * 0.11);
-
-                            gain.gain.setValueAtTime(0.001, now + i * 0.11);
-                            gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.04);
-                            gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.11 + 1.8);
-
-                            osc.connect(gain);
-                            gain.connect(this.masterGain);
-                            osc.start(now + i * 0.11);
-                            osc.stop(now + i * 0.11 + 1.9);
-                        });
-                    } catch (e) {
-                        // Graceful fallback if audio blocked
-                    }
-                }
-
-                playAmbientStep() {
-                    if (!this.isPlaying || !this.ctx) return;
-                    const now = this.ctx.currentTime;
-                    const chord = this.chords[this.chordIndex % this.chords.length];
-                    this.chordIndex++;
-
-                    // Soft warm pad + gentle arpeggiated harp notes
-                    chord.forEach((freq, idx) => {
-                        const osc = this.ctx.createOscillator();
-                        const gain = this.ctx.createGain();
-                        osc.type = idx === 0 ? 'triangle' : 'sine';
-                        osc.frequency.setValueAtTime(freq, now + idx * 0.35);
-
-                        gain.gain.setValueAtTime(0.0005, now + idx * 0.35);
-                        gain.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.35 + 0.45);
-                        gain.gain.exponentialRampToValueAtTime(0.0005, now + idx * 0.35 + 3.6);
-
-                        osc.connect(gain);
-                        gain.connect(this.masterGain);
-                        osc.start(now + idx * 0.35);
-                        osc.stop(now + idx * 0.35 + 3.7);
-                    });
-
-                    this.timer = setTimeout(() => this.playAmbientStep(), 3400);
-                }
-
-                start() {
-                    try {
-                        this.init();
-                        if (this.isPlaying) return;
-                        this.isPlaying = true;
-                        this.playAmbientStep();
-                        updateAudioUI(true);
-                    } catch (e) {
-                        updateAudioUI(false);
-                    }
-                }
-
-                stop() {
-                    this.isPlaying = false;
-                    if (this.timer) {
-                        clearTimeout(this.timer);
-                        this.timer = null;
-                    }
-                    updateAudioUI(false);
-                }
-
-                toggle() {
-                    if (this.isPlaying) {
-                        this.stop();
-                    } else {
-                        this.start();
-                    }
-                }
-            }
-
-            const audioEngine = new RoyalAudioEngine();
+            const recitation = document.getElementById('quran-recitation');
             const audioBtn = document.getElementById('audio-toggle-btn');
             const audioLabel = document.getElementById('audio-status-label');
 
-            function updateAudioUI(playing) {
-                if (playing) {
-                    audioBtn.classList.add('audio-playing');
-                    audioLabel.textContent = 'إيقاف الموسيقى';
-                } else {
-                    audioBtn.classList.remove('audio-playing');
-                    audioLabel.textContent = 'تشغيل الموسيقى';
-                }
+            function updateAudioUI() {
+                const playing = !recitation.paused && !recitation.ended;
+                audioBtn.classList.toggle('audio-playing', playing);
+                audioLabel.textContent = playing ? 'إيقاف التلاوة مؤقتًا' : 'تشغيل التلاوة';
             }
 
-            audioBtn.addEventListener('click', () => audioEngine.toggle());
+            function showPlaybackError() {
+                updateAudioUI();
+                audioLabel.textContent = 'إعادة محاولة التلاوة';
+            }
+
+            function playRecitation() {
+                if (recitation.error) recitation.load();
+                recitation.play().catch(error => {
+                    if (error.name !== 'AbortError') showPlaybackError();
+                });
+            }
+
+            recitation.addEventListener('play', updateAudioUI);
+            recitation.addEventListener('pause', updateAudioUI);
+            recitation.addEventListener('ended', updateAudioUI);
+            recitation.addEventListener('error', showPlaybackError);
+
+            audioBtn.addEventListener('click', () => {
+                if (recitation.paused || recitation.ended) {
+                    playRecitation();
+                } else {
+                    recitation.pause();
+                }
+            });
 
             /* =========================================================
                2. Royal Entrance Curtain Interaction
@@ -869,13 +694,11 @@
             const openBtn = document.getElementById('open-invitation-btn');
 
             openBtn.addEventListener('click', () => {
-                audioEngine.playChime();
-                setTimeout(() => audioEngine.start(), 450);
-
                 entranceOverlay.classList.add('opened');
                 document.body.classList.remove('curtain-locked');
                 document.body.classList.add('invitation-revealed');
-            });
+                playRecitation();
+            }, { once: true });
 
             /* =========================================================
                3. Live Countdown Timer (Jan 1, 2027 19:00 UTC+2)
@@ -942,12 +765,11 @@
             });
 
             /* =========================================================
-               5. Ambient Gold Dust, Bokeh & Confetti Canvas
+               5. Ambient Gold Dust & Rose Petals Canvas
             ========================================================= */
             const canvas = document.getElementById('ambient-canvas');
             const ctx = canvas.getContext('2d');
             let particles = [];
-            let confetti = [];
 
             function resizeCanvas() {
                 canvas.width = window.innerWidth;
@@ -974,23 +796,6 @@
                 }
             }
             createAmbientParticles();
-
-            function triggerGoldConfetti() {
-                const colors = ['#D4AF37', '#F3E2B3', '#C9A24B', '#0F3D2E', '#FFFFFF'];
-                for (let i = 0; i < 65; i++) {
-                    confetti.push({
-                        x: canvas.width / 2 + (Math.random() - 0.5) * 180,
-                        y: canvas.height * 0.65,
-                        vx: (Math.random() - 0.5) * 9,
-                        vy: -(Math.random() * 10 + 4),
-                        size: Math.random() * 7 + 4,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        alpha: 1,
-                        angle: Math.random() * Math.PI * 2,
-                        spin: (Math.random() - 0.5) * 0.2
-                    });
-                }
-            }
 
             function animateCanvas() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1026,29 +831,6 @@
                     ctx.restore();
                 }
 
-                // Draw celebratory confetti
-                for (let i = confetti.length - 1; i >= 0; i--) {
-                    const c = confetti[i];
-                    c.x += c.vx;
-                    c.y += c.vy;
-                    c.vy += 0.22; // gravity
-                    c.angle += c.spin;
-                    c.alpha -= 0.012;
-
-                    if (c.alpha <= 0) {
-                        confetti.splice(i, 1);
-                        continue;
-                    }
-
-                    ctx.save();
-                    ctx.translate(c.x, c.y);
-                    ctx.rotate(c.angle);
-                    ctx.globalAlpha = c.alpha;
-                    ctx.fillStyle = c.color;
-                    ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
-                    ctx.restore();
-                }
-
                 requestAnimationFrame(animateCanvas);
             }
 
@@ -1072,96 +854,8 @@
             revealEls.forEach(el => observer.observe(el));
 
             /* =========================================================
-               7. RSVP Form, Guestbook (localStorage) & WhatsApp Share
+               7. Share Invitation via WhatsApp
             ========================================================= */
-            const STORAGE_KEY = 'momen_nouran_wedding_wishes_v1';
-            const defaultWishes = [
-                {
-                    name: 'د. أحمد المنصوري',
-                    status: 'سأحضر بكل سرور',
-                    message: 'ألف مبروك للدكتور مؤمن والدكتورة نوران، بارك الله لكما وبارك عليكما وجمع بينكما في خير.'
-                },
-                {
-                    name: 'أ. سارة الشريف',
-                    status: 'سأحضر بكل سرور',
-                    message: 'أجمل التهاني القلبية للعروسين، نسأل الله لكما حياة مليئة بالمودة والرحمة والسعادة الدائمة.'
-                }
-            ];
-
-            function loadWishes() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    return saved ? JSON.parse(saved) : defaultWishes;
-                } catch (e) {
-                    return defaultWishes;
-                }
-            }
-
-            function saveWishes(wishes) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-                } catch (e) {}
-            }
-
-            function escapeHTML(str) {
-                const div = document.createElement('div');
-                div.textContent = str;
-                return div.innerHTML;
-            }
-
-            const wishesListEl = document.getElementById('wishes-list');
-            const wishesCountEl = document.getElementById('wishes-count');
-
-            function renderWishes() {
-                const wishes = loadWishes();
-                wishesCountEl.textContent = `${wishes.length} تهنئة`;
-                wishesListEl.innerHTML = wishes.map(item => `
-                    <div class="p-4 rounded-2xl bg-ivory border border-gold/30">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="font-bold text-emeraldRoyal text-sm">${escapeHTML(item.name)}</span>
-                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-medium">${escapeHTML(item.status)}</span>
-                        </div>
-                        <p class="text-gray-700 text-sm leading-relaxed">${escapeHTML(item.message || 'ألف مبروك للعروسين!')}</p>
-                    </div>
-                `).join('');
-            }
-            renderWishes();
-
-            const rsvpForm = document.getElementById('rsvp-form');
-            const rsvpConfirmation = document.getElementById('rsvp-confirmation');
-            const whatsappRsvpLink = document.getElementById('whatsapp-rsvp-link');
-
-            rsvpForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('guest-name').value.trim();
-                const status = document.getElementById('attendance-status').value;
-                const count = document.getElementById('guests-count').value;
-                const message = document.getElementById('guest-message').value.trim();
-
-                if (!name) return;
-
-                const wishes = loadWishes();
-                wishes.unshift({
-                    name,
-                    status,
-                    message: message || 'ألف مبروك للدكتور مؤمن والدكتورة نوران!'
-                });
-                saveWishes(wishes);
-                renderWishes();
-
-                // Prepare WhatsApp RSVP message
-                const waText = `تأكيد حضور حفل زفاف الدكتور مؤمن والدكتورة نوران 💍✨\nالاسم: ${name}\nالحالة: ${status}\nعدد المرافقين: ${count}\nالتهنئة: ${message || 'بارك الله لهما وبارك عليهما وجمع بينهما في خير'}`;
-                whatsappRsvpLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-
-                rsvpConfirmation.classList.remove('hidden');
-                rsvpForm.reset();
-
-                // Celebratory chime & golden confetti
-                audioEngine.playChime();
-                triggerGoldConfetti();
-            });
-
-            // Share Invitation via WhatsApp Button
             document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
                 const shareText = [
                     'بسم الله الرحمن الرحيم ✨',
